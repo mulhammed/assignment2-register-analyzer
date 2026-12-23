@@ -1,0 +1,7 @@
+# Assembler and linker output
+*.o
+*.obj
+*.exe
+*.pdb
+*.lst
+*.out
