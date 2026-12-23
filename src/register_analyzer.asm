@@ -6,8 +6,16 @@ section .data
     value_c dq 500
     byte_data db 0x3A
     word_data dw 0x1234
+    
+    numbers dq 10, 20, 30, 40, 50
      
 section .bss
+    direct_first resq 1
+    indirect_first resq 1
+    indexed_third resq 1
+    second_value resq 1
+    third_value resq 1
+    fifth_value resq 1
 
 section .text
 global main
@@ -42,6 +50,35 @@ main:
     mov ecx, 100
     mov edx, 0x1234
     
+    
+    ;addressing modes
+    mov rax, rbx ;register adressing
+    ;immediate addressing
+    mov rcx, 100
+    mov rdx, 0x1234
+    
+    mov rax, [numbers] ;direct memory addressing
+    mov [direct_first], rax
+    
+    ;register indirect addressing
+    lea rbx, [numbers]
+    mov rax, [rbx]
+    mov [indirect_first], rax
+    
+    ;based-indexed addr
+    mov rcx, 2
+    mov rax, [rbx + rcx*8]
+    mov [indexed_third], rax
+    
+    ;diplacement and indexed addr
+    mov rax, [rbx + 8]
+    mov [second_value], rax
+
+    mov rax, [rbx + 16]
+    mov [third_value], rax
+
+    mov rax, [rbx + rcx*8 + 16]
+    mov [fifth_value], rax
     
     
     pop rbx
